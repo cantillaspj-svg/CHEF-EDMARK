@@ -1,0 +1,309 @@
+<!DOCTYPE ahtml>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Food Safety Magazine</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter Font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e5e7eb; /* Light gray background for contrast */
+        }
+        .magazine-page {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .content-block {
+            border-radius: 0.75rem; /* rounded-xl */
+            padding: 1.5rem; /* p-6 */
+            margin-bottom: 1.5rem; /* space-y-6 */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto magazine-page bg-white p-6 md:p-10 lg:p-12">
+        <header class="text-center mb-10 border-b-4 border-pink-300 pb-4">
+            <h1 class="text-5xl font-black text-pink-700 uppercase tracking-widest mb-1">Chef Edmark</h1>
+            <p class="text-xl text-gray-600 font-light italic">Your Essential Guide to Safe & Smart Cooking</p>
+        </header>
+
+        <!-- Featured Section: Interactive Tools (Wide Block) -->
+        <section class="mb-12 p-8 bg-cyan-50 rounded-2xl border-2 border-cyan-200">
+            <h2 class="text-3xl font-extrabold text-cyan-800 mb-6 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-pink-600" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l3 3a1 1 0 001.414-1.414L11 9.586V6z" clip-rule="evenodd" />
+                </svg>
+                Safety Calculator: Know Your Limits
+            </h2>
+
+            <!-- Tool 1: Safe Cooking Temperature Checker -->
+            <div class="bg-white p-6 rounded-xl mb-6 shadow-lg">
+                <h3 class="text-2xl font-semibold text-pink-700 mb-4">1. Safe Cooking Temperature Lookup</h3>
+                <p class="text-gray-600 mb-4">Select a food type to find its minimum safe internal cooking temperature.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 items-end">
+                    <div class="flex-grow w-full">
+                        <label for="foodSelect" class="block text-sm font-medium text-gray-700 mb-1">Select Food</label>
+                        <select id="foodSelect" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-pink-500 focus:border-pink-500 shadow-sm">
+                            <option value="">-- Choose a food item --</option>
+                            <option value="Poultry">Poultry (Whole, Parts, Ground)</option>
+                            <option value="Ground Meats">Ground Meats (Beef, Pork, Lamb, Veal)</option>
+                            <option value="Beef Cuts">Beef, Pork, Lamb, Veal (Steaks, Chops, Roasts)</option>
+                            <option value="Fresh Ham">Fresh Ham (Uncooked)</option>
+                            <option value="Fish">Fin Fish</option>
+                            <option value="Leftovers">Leftovers and Casseroles (Reheating)</option>
+                        </select>
+                    </div>
+                    <button onclick="checkTemp()" class="w-full sm:w-auto px-6 py-3 bg-pink-600 text-white font-bold rounded-lg hover:bg-pink-700 transition duration-150 shadow-md transform hover:scale-105">
+                        Check Temp
+                    </button>
+                </div>
+
+                <div id="tempResult" class="mt-6 p-4 rounded-lg bg-pink-100 text-pink-800 hidden">
+                    <!-- Result will be displayed here -->
+                </div>
+            </div>
+
+            <!-- Tool 2: Chilling Timer (The Danger Zone) -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-2xl font-semibold text-pink-700 mb-4">2. Danger Zone Chilling Check</h3>
+                <p class="text-gray-600 mb-4">Enter the ambient temperature where the food has been sitting (in $^\circ \text{F}$) to check the maximum safe time before chilling is required.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 items-end">
+                    <div class="flex-grow w-full">
+                        <label for="ambientTemp" class="block text-sm font-medium text-gray-700 mb-1">Ambient Temperature ($^\circ \text{F}$)</label>
+                        <input type="number" id="ambientTemp" placeholder="e.g., 72" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-pink-500 focus:border-pink-500 shadow-sm">
+                    </div>
+                    <button onclick="checkChillTime()" class="w-full sm:w-auto px-6 py-3 bg-pink-600 text-white font-bold rounded-lg hover:bg-pink-700 transition duration-150 shadow-md transform hover:scale-105">
+                        Check Time
+                    </button>
+                </div>
+
+                <div id="chillResult" class="mt-6 p-4 rounded-lg bg-gray-100 text-gray-800 hidden">
+                    <!-- Result will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Left Column (The 4 C's - 2/3 width on large screens) -->
+            <section class="lg:col-span-2">
+                <h2 class="text-3xl font-black text-gray-800 mb-6 pb-2 border-b-4 border-gray-200">Part 1: The Four Pillars of Food Safety</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Clean -->
+                    <div class="content-block bg-white border-l-8 border-green-500 shadow-md">
+                        <h3 class="text-2xl font-bold text-green-700 mb-2">1. CLEAN</h3>
+                        <p class="text-gray-600 mb-3 font-medium">Stop Germs Before They Start.</p>
+                        <ul class="list-disc ml-5 text-gray-700 space-y-1 text-sm">
+                            <li>“<span class="font-bold">Hands</span>”: Wash for at least “<span class="font-bold">20 seconds</span>”.</li>
+                            <li>“<span class="font-bold">Surfaces</span>”: Sanitize cutting boards after handling raw meat.</li>
+                            <li>“<span class="font-bold">Produce</span>”: Rinse under running water. “<span class="font-bold">Never</span>” wash raw meat or poultry.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Separate -->
+                    <div class="content-block bg-white border-l-8 border-yellow-500 shadow-md">
+                        <h3 class="text-2xl font-bold text-yellow-700 mb-2">2. SEPARATE</h3>
+                        <p class="text-gray-600 mb-3 font-medium">Prevent Cross-Contamination.</p>
+                        <ul class="list-disc ml-5 text-gray-700 space-y-1 text-sm">
+                            <li>Use “<span class="font-bold">separate cutting boards</span>” for raw meat and produce.</li>
+                            <li>Store raw meats on the “<span class="font-bold">bottom shelf</span>” of the refrigerator.</li>
+                            <li>Boil or discard marinades that touched raw meat.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Cook -->
+                    <div class="content-block bg-white border-l-8 border-red-500 shadow-md">
+                        <h3 class="text-2xl font-bold text-red-700 mb-2">3. COOK</h3>
+                        <p class="text-gray-600 mb-3 font-medium">Eliminate Bacteria with Heat.</p>
+                        <p class="text-gray-700 text-sm">Always use a “<span class="font-bold">food thermometer</span>”! Color and texture are not reliable. Use the **Temperature Lookup Tool** above for specific required temperatures.</p>
+                    </div>
+
+                    <!-- Chill -->
+                    <div class="content-block bg-white border-l-8 border-cyan-500 shadow-md">
+                        <h3 class="text-2xl font-bold text-cyan-700 mb-2">4. CHILL</h3>
+                        <p class="text-gray-600 mb-3 font-medium">Avoid the Danger Zone ($40^\circ \text{F}$ to $140^\circ \text{F}$).</p>
+                        <ul class="list-disc ml-5 text-gray-700 space-y-1 text-sm">
+                            <li>Refrigerate perishable food within “<span class="font-bold">2 hours</span>” (or “<span class="font-bold">1 hour</span>” if above $90^\circ \text{F}$).</li>
+                            <li>Use the **Chilling Check Tool** above to ensure prompt refrigeration.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- NEW SECTION: Filipino Food Safety Spotlight -->
+                <div class="mt-8 p-6 bg-pink-100 rounded-xl border-4 border-pink-400">
+                    <h3 class="text-2xl font-black text-pink-700 mb-4 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        Cuisine Spotlight: Filipino Food Safety
+                    </h3>
+                    <p class="text-gray-700 mb-3">Many popular Filipino dishes rely on common proteins. Always cross-reference the dish with its main ingredient to ensure food safety.</p>
+                    <ul class="list-disc ml-5 text-gray-800 space-y-2 text-base font-semibold">
+                        <li>“<span class="font-bold text-pink-800">Adobo</span>” (Chicken/Pork):
+                            <span class="font-normal block ml-2">Chicken must reach “<span class="font-bold">$165^\circ \text{F}$</span>”. Pork (loin/shoulder) must reach “<span class="font-bold">$145^\circ \text{F}$</span>” with a 3-minute rest.</span>
+                        </li>
+                        <li>“<span class="font-bold text-pink-800">Lechon / Crispy Pata</span>” (Pork):
+                            <span class="font-normal block ml-2">Must reach “<span class="font-bold">$145^\circ \text{F}$</span>” internally. Note: The Danger Zone rules are critical for leftovers!</span>
+                        </li>
+                        <li>“<span class="font-bold text-pink-800">Lumpia / Sisig</span>” (Ground Meat):
+                            <span class="font-normal block ml-2">Any dish using ground meat (beef or pork) must be cooked to “<span class="font-bold">$160^\circ \text{F}$</span>”.</span>
+                        </li>
+                        <li>“<span class="font-bold text-pink-800">Kinilaw</span>” (Raw Fish):
+                            <span class="font-normal block ml-2 text-red-600">This dish, prepared with vinegar/acid, is “<span class="font-bold">NOT safe</span>” unless “<span class="font-bold">flash frozen</span>” first. Acid does NOT kill all parasites/bacteria like heat does.</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- END NEW SECTION -->
+
+            </section>
+            
+            <!-- Right Column (Nutrient Retention - 1/3 width on large screens) -->
+            <section class="lg:col-span-1 bg-pink-50 p-6 rounded-2xl border border-pink-200 h-fit">
+                <h2 class="text-3xl font-black text-pink-700 mb-6 pb-2 border-b-4 border-pink-300">Nutrient Power-Up</h2>
+                <p class="text-lg font-semibold text-pink-600 mb-4">Maximizing Health & Flavor</p>
+                
+                <!-- Best Methods -->
+                <div class="mb-6">
+                    <h4 class="font-bold text-xl text-gray-700 mb-2 border-l-4 border-green-600 pl-3">Best Cooking Methods</h4>
+                    <ul class="list-disc ml-5 text-gray-600 space-y-1 text-sm">
+                        <li>“<span class="font-bold">Steaming</span>”: Excellent retention (no water contact).</li>
+                        <li>“<span class="font-bold">Microwaving</span>”: Excellent (short time).</li>
+                        <li>“<span class="font-bold">Stir-Frying</span>”: Good to excellent (quick process).</li>
+                        <li>“<span class="font-bold">Roasting/Baking</span>”: Good (moderate, dry heat).</li>
+                    </ul>
+                </div>
+                
+                <!-- Produce Tips -->
+                <div>
+                    <h4 class="font-bold text-xl text-gray-700 mb-2 border-l-4 border-amber-600 pl-3">Pro-Tips for Produce</h4>
+                    <ul class="list-disc ml-5 text-gray-600 space-y-1 text-sm">
+                        <li>“<span class="font-bold">Cut Last</span>”: Chop right before cooking to limit air exposure.</li>
+                        <li>“<span class="font-bold">Peel Thinly</span>”: Keep nutrients close to the skin.</li>
+                        <li>“<span class="font-bold">Avoid Soaking</span>”: Leaches water-soluble vitamins.</li>
+                        <li>“<span class="font-bold">No Baking Soda</span>”: It can destroy Vitamin C.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+        
+        <!-- NEW WIDE BLOCK: Recipe Section -->
+        <section class="p-8 bg-pink-50 rounded-2xl border-2 border-pink-200">
+            <h2 class="text-4xl font-black text-pink-700 mb-6 flex items-center border-b-2 border-pink-300 pb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-cyan-600" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
+                </svg>
+                Featured Recipe: Classic Chicken Adobo
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Ingredients Column -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-700 mb-3 border-b-2 border-cyan-400 pb-1">Ingredients</h3>
+                    <ul class="list-disc ml-5 text-gray-700 space-y-1">
+                        <li>2 lbs bone-in, skin-on chicken thighs or legs (or a mix)</li>
+                        <li>1/2 cup white vinegar</li>
+                        <li>1/2 cup soy sauce (or to taste)</li>
+                        <li>4 cloves garlic, crushed or minced</li>
+                        <li>1 teaspoon whole peppercorns</li>
+                        <li>2-3 bay leaves (laurel leaves)</li>
+                        <li>1 cup water or chicken broth</li>
+                        <li>1 tablespoon cooking oil</li>
+                    </ul>
+                </div>
+
+                <!-- Instructions Column -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-700 mb-3 border-b-2 border-cyan-400 pb-1">Instructions</h3>
+                    <ol class="list-decimal ml-5 text-gray-700 space-y-3">
+                        <li>“<span class="font-bold text-cyan-700">Marinate</span>”: In a bowl, combine the chicken, vinegar, soy sauce, garlic, peppercorns, and bay leaves. Marinate in the refrigerator for at least 30 minutes (up to 4 hours for stronger flavor).</li>
+                        <li>“<span class="font-bold text-cyan-700">Sear</span>”: In a large pot or Dutch oven, heat the oil. Remove the chicken from the marinade (reserve the marinade). Sear the chicken pieces on all sides until lightly browned.</li>
+                        <li>“<span class="font-bold text-cyan-700">Simmer</span>”: Pour in the reserved marinade and 1 cup of water/broth. Bring to a boil, then reduce heat to low, cover, and simmer for 30–40 minutes, or until the chicken is tender.</li>
+                        <li>“<span class="font-bold text-cyan-700">Reduce & Serve</span>”: Remove the lid and let the sauce reduce and thicken slightly.</li>
+                        <li>“<span class="font-bold text-red-600">Safety Check</span>”: Always verify the chicken reaches a minimum internal temperature of “<span class="font-bold text-red-600">$165^\circ \text{F}$</span>” in the thickest part before serving.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        <!-- END NEW WIDE BLOCK -->
+
+
+    </div>
+
+    <script>
+        // Data for Temperature Checker
+        const safeTemps = {
+            "Poultry": { temp: "165°F (74°C)", note: "Must reach this temperature in the thickest part." },
+            "Ground Meats": { temp: "160°F (71°C)", note: "Includes ground beef, pork, lamb, and veal." },
+            // Updated notes to use quoted bolding style
+            "Beef Cuts": { temp: "145°F (63°C)", note: "Includes steaks, chops, and roasts. Must be followed by a “<span class='font-bold'>3-minute rest time</span>”." },
+            "Fresh Ham": { temp: "145°F (63°C)", note: "Uncooked ham. Must be followed by a “<span class='font-bold'>3-minute rest time</span>”." },
+            // End updated notes
+            "Fish": { temp: "145°F (63°C)", note: "Cook until the flesh is opaque and separates easily with a fork." },
+            "Leftovers": { temp: "165°F (74°C)", note: "Reheat until steaming hot all the way through." }
+        };
+
+        const foodSelect = document.getElementById('foodSelect');
+        const tempResult = document.getElementById('tempResult');
+
+        /**
+         * Checks and displays the safe cooking temperature for the selected food type.
+         */
+        function checkTemp() {
+            const foodType = foodSelect.value;
+            tempResult.classList.add('hidden');
+            tempResult.classList.remove('bg-pink-100', 'text-pink-800', 'bg-red-100', 'text-red-800');
+
+            if (!foodType) {
+                tempResult.innerHTML = '<span class="font-semibold">Please select a food item.</span>';
+                tempResult.classList.add('bg-red-100', 'text-red-800');
+            } else {
+                const result = safeTemps[foodType];
+                tempResult.innerHTML = `
+                    <p class="text-xl font-bold mb-1">${foodType}: ${result.temp}</p>
+                    <p class="text-sm">${result.note}</p>
+                `;
+                tempResult.classList.add('bg-pink-100', 'text-pink-800'); // Pink Result Box
+            }
+            tempResult.classList.remove('hidden');
+        }
+
+        const ambientTempInput = document.getElementById('ambientTemp');
+        const chillResult = document.getElementById('chillResult');
+
+        /**
+         * Checks and displays the maximum safe chilling time based on ambient temperature.
+         */
+        function checkChillTime() {
+            const temp = parseFloat(ambientTempInput.value);
+            chillResult.classList.add('hidden');
+            chillResult.classList.remove('bg-gray-100', 'text-gray-800', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800', 'bg-yellow-100', 'text-yellow-800', 'bg-cyan-100', 'text-cyan-800');
+            
+            if (isNaN(temp) || temp < 0) {
+                chillResult.innerHTML = '<span class="font-semibold">Please enter a valid ambient temperature.</span>';
+                chillResult.classList.add('bg-red-100', 'text-red-800');
+            } else if (temp > 140) {
+                chillResult.innerHTML = '<span class="font-semibold">Food is above the Danger Zone.</span> Keep hot food at $140^\circ \text{F}$ or above.';
+                chillResult.classList.add('bg-green-100', 'text-green-800');
+            } else if (temp <= 40) {
+                chillResult.innerHTML = '<span class="font-semibold">Food is below the Danger Zone.</span> Ideal refrigerator temperature is $40^\circ \text{F}$ or below.';
+                chillResult.classList.add('bg-cyan-100', 'text-cyan-800'); 
+            } else if (temp > 90) {
+                chillResult.innerHTML = '<span class="font-semibold text-red-600">DANGER ZONE ALERT!</span> Ambient temperature is high. Perishable food must be refrigerated within “<span class="font-bold">1 HOUR</span>”.'
+                chillResult.classList.add('bg-red-100', 'text-red-800');
+            } else {
+                chillResult.innerHTML = '<span class="font-semibold">Temperature is in the normal Danger Zone.</span> Perishable food must be refrigerated within “<span class="font-bold">2 HOURS</span>”.'
+                chillResult.classList.add('bg-yellow-100', 'text-yellow-800');
+            }
+            chillResult.classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
